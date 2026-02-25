@@ -1,0 +1,51 @@
+# Agent configuration
+# Edit these values to match your business and preferences
+
+agent:
+  # How often to check Gmail for new inquiries (in seconds)
+  poll_interval_seconds: 300  # 5 minutes
+
+  # Gmail label/folder to monitor (INBOX checks all incoming mail)
+  watch_label: INBOX
+
+  # Gmail label to apply after the agent has processed a message
+  # The agent creates this label automatically if it doesn't exist
+  processed_label: agent/processed
+
+  # Path to your email history file (used to learn your tone)
+  # Supported formats: .txt, .csv — see history/README.txt for format details
+  history_file: history/my_emails.txt
+
+  # Number of past email examples to include in each AI prompt (for tone matching)
+  tone_examples_count: 5
+
+tour_scheduling:
+  # Duration of each in-person tour (in minutes)
+  duration_minutes: 30
+
+  # How many days ahead to look for available slots
+  lookahead_days: 14
+
+  # Your available hours for tours (24-hour format)
+  available_hours:
+    start: 9   # 9:00 AM
+    end: 18    # 6:00 PM
+
+  # Days of the week available for tours (0=Monday, 6=Sunday)
+  available_days: [0, 1, 2, 3, 4, 5]  # Monday–Saturday
+
+  # How many available slots to offer in each reply
+  slots_to_offer: 3
+
+  # Buffer time between tours in minutes (to avoid back-to-back bookings)
+  buffer_minutes: 15
+
+property:
+  # Your name or company name (appears in email sign-off)
+  agent_name: "Your Name"
+
+  # Office phone number (optional, included in signature)
+  phone: ""
+
+  # Website or listing URL (optional, included in signature)
+  website: ""
